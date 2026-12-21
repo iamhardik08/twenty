@@ -1,11 +1,12 @@
 import { PageLayoutEditModeProvider } from '@/page-layout/components/PageLayoutEditModeProvider';
 import { PageLayoutInitializationQueryEffect } from '@/page-layout/components/PageLayoutInitializationQueryEffect';
+import { PageLayoutPageTitle } from '@/page-layout/components/PageLayoutPageTitle';
 import { PageLayoutRecordPageCustomizationSessionRegistrationEffect } from '@/page-layout/components/PageLayoutRecordPageCustomizationSessionRegistrationEffect';
-import { PageLayoutWidgetViewsLoader } from '@/page-layout/components/PageLayoutWidgetViewsLoader';
 import { PageLayoutRendererContent } from '@/page-layout/components/PageLayoutRendererContent';
+import { PageLayoutWidgetViewsLoader } from '@/page-layout/components/PageLayoutWidgetViewsLoader';
 import { PageLayoutComponentInstanceContext } from '@/page-layout/states/contexts/PageLayoutComponentInstanceContext';
-import { RecordTableWidgetViewDraftsInitializationEffect } from '@/page-layout/widgets/record-table/components/RecordTableWidgetViewDraftsInitializationEffect';
 import { getTabListInstanceIdFromPageLayoutAndRecord } from '@/page-layout/utils/getTabListInstanceIdFromPageLayoutAndRecord';
+import { RecordTableWidgetViewDraftsInitializationEffect } from '@/page-layout/widgets/record-table/components/RecordTableWidgetViewDraftsInitializationEffect';
 import { PageLayoutSidePanelTargetProvider } from '@/side-panel/pages/page-layout/components/PageLayoutSidePanelTargetProvider';
 import { useLayoutRenderingContext } from '@/ui/layout/contexts/LayoutRenderingContext';
 import { useWorkspaceSurfaceScopedComponentInstanceId } from '@/ui/layout/hooks/useWorkspaceSurfaceScopedComponentInstanceId';
@@ -52,6 +53,7 @@ export const PageLayoutRenderer = ({
             layoutType={layoutType}
             pageLayoutId={pageLayoutId}
           >
+            <PageLayoutPageTitle />
             <PageLayoutInitializationQueryEffect pageLayoutId={pageLayoutId} />
             <PageLayoutRecordPageCustomizationSessionRegistrationEffect />
             <PageLayoutWidgetViewsLoader />

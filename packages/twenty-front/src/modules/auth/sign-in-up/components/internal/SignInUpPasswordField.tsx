@@ -48,6 +48,11 @@ export const SignInUpPasswordField = ({
               autoFocus
               value={value}
               type="password"
+              autoComplete={
+                signInUpMode === SignInUpMode.SignIn
+                  ? 'current-password'
+                  : 'new-password'
+              }
               placeholder={
                 signInUpMode === SignInUpMode.SignUp
                   ? t`Create a password`
